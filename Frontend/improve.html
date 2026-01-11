@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BioBeat - Improve</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" type="image/png" href="free-leaves-icon-1571-thumb.png" />
+</head>
+<body>
+  <div class="phone-frame">
+    <div class="notch"></div>
+
+    <div class="app-container">
+      <header class="animate-slide-up" style="display:flex; align-items:center; gap:15px;">
+        <a href="vault.html" style="text-decoration:none; font-size:24px; color:var(--accent-green);">←</a>
+        <h1>Improve</h1>
+      </header>
+
+      <div class="animate-slide-up" style="animation-delay:0.1s; margin-top:20px;">
+     
+        <div class="glass-card" style="padding:0; overflow:hidden;">
+          <img
+            src="https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=900&q=80"
+            alt="Improve habitat"
+            style="width:100%; height:150px; object-fit:cover;"
+          />
+          <div style="padding:15px;">
+            <h3 style="color:var(--accent-green); margin-top:0;">Boost Your EcoScore</h3>
+            <p style="font-size:14px; line-height:1.6; opacity:0.85; margin-bottom:0;">
+              BioBeat turns your soundscape into a sustainability action plan. Answer 3 quick questions, and we’ll generate
+              steps tailored to your scan.
+            </p>
+          </div>
+        </div>
+
+      
+        <div class="glass-card">
+          <h4 style="margin:0 0 10px 0;">📊 Your Latest Scan</h4>
+          <div style="display:flex; justify-content:space-between; font-size:13px; opacity:0.9;">
+            <span><strong>EcoScore</strong></span>
+            <span id="scanEco">--</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; margin-top:6px; font-size:13px; opacity:0.85;">
+            <span><strong>Dominance</strong></span>
+            <span id="scanDom">--</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; margin-top:6px; font-size:13px; opacity:0.85;">
+            <span><strong>Variety</strong></span>
+            <span id="scanVar">--</span>
+          </div>
+          <p id="scanHint" style="margin-top:10px; font-size:12px; opacity:0.65; line-height:1.5;">
+            Tip: Do a deep scan from Home → LISTEN (5s) → Save to Vault. Then come back here.
+          </p>
+        </div>
+
+    
+        <div class="glass-card">
+          <h4 style="margin:0 0 10px 0;">🧭 Quick Questions</h4>
+
+          <label style="display:block; font-size:12px; opacity:0.7; margin-bottom:6px;">Where are you scanning?</label>
+          <select id="locationType" style="width:100%; padding:10px; border-radius:12px; border:1px solid rgba(255,255,255,0.1); background:rgba(255,255,255,0.05); color:white;">
+            <option value="urban">Urban / Street</option>
+            <option value="home">Home / Garden</option>
+            <option value="school">School / University</option>
+            <option value="park">Park / Green Space</option>
+            <option value="rooftop">Rooftop / Balcony</option>
+          </select>
+
+          <div style="display:flex; gap:10px; margin-top:12px;">
+            <div style="flex:1;">
+              <label style="display:block; font-size:12px; opacity:0.7; margin-bottom:6px;">Near a road?</label>
+              <select id="nearRoad" style="width:100%; padding:10px; border-radius:12px; border:1px solid rgba(255,255,255,0.1); background:rgba(255,255,255,0.05); color:white;">
+                <option value="yes">Yes</option>
+                <option value="no">No</option>
+              </select>
+            </div>
+            <div style="flex:1;">
+              <label style="display:block; font-size:12px; opacity:0.7; margin-bottom:6px;">Space size</label>
+              <select id="spaceSize" style="width:100%; padding:10px; border-radius:12px; border:1px solid rgba(255,255,255,0.1); background:rgba(255,255,255,0.05); color:white;">
+                <option value="small">Small</option>
+                <option value="medium" selected>Medium</option>
+                <option value="large">Large</option>
+              </select>
+            </div>
+          </div>
+
+          <button id="genPlanBtn" class="listen-cta-btn" style="margin-top:14px;">
+            GENERATE IMPROVEMENT PLAN
+          </button>
+
+          <p id="planStatus" style="margin-top:10px; font-size:12px; opacity:0.65; text-align:center;">
+            Uses your scan + context to produce specific actions.
+          </p>
+        </div>
+
+        <div class="glass-card" id="planCard" style="display:none;">
+          <h3 id="planHeadline" style="margin:0; color:var(--accent-green);">--</h3>
+          <p id="planSummary" style="margin-top:10px; font-size:13px; opacity:0.85; line-height:1.6;"></p>
+
+          <h4 style="margin:14px 0 10px 0;">📍 Action Items</h4>
+          <ul id="planActions" style="padding-left:18px; font-size:13px; opacity:0.85; line-height:1.8;"></ul>
+
+          <div class="glass-card" style="margin-top:12px; background:rgba(57,255,20,0.08); border:1px solid rgba(57,255,20,0.35);">
+            <p style="font-size:13px; margin:0; text-align:center;">
+              <strong>Next Goal:</strong>
+              Reach <span id="planGoal">--</span> EcoScore to unlock the
+              "<span id="planBadge">--</span>" badge.
+            </p>
+          </div>
+
+          <div class="glass-card" style="margin-top:12px;">
+            <h4 style="margin:0 0 10px 0;">🎮 Gamified Challenge</h4>
+            <p id="challengeText" style="font-size:13px; opacity:0.85; line-height:1.6; margin:0;">
+              --
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const HOST = window.location.hostname || "127.0.0.1";
+    const PROTO = window.location.protocol.startsWith("http") ? window.location.protocol : "http:";
+    const API_BASE = `${PROTO}//${HOST}:5000`;
+
+
+    function getSavedScans() {
+      try { return JSON.parse(localStorage.getItem("biobeat_scans") || "[]"); }
+      catch { return []; }
+    }
+
+    function pickLatestScan() {
+      const scans = getSavedScans();
+      if (scans.length > 0) return scans[0].data;
+      
+      const url = new URL(window.location.href);
+      const eco = url.searchParams.get("eco");
+      const dom = url.searchParams.get("dom");
+      const varPct = url.searchParams.get("var");
+      if (eco || dom || varPct) {
+        return {
+          ecoScore: eco ? parseInt(eco, 10) : 0,
+          dominance: dom || "Noise",
+          varietyScore: varPct ? (parseInt(varPct, 10) / 100) : 0.0,
+          label: "Stressed",
+          noiseLevel: 0.0,
+          bioRatio: 0.0,
+          birdActivity: 0
+        };
+      }
+      return null;
+    }
+
+    function fillScanSummary(scan) {
+      const ecoEl = document.getElementById("scanEco");
+      const domEl = document.getElementById("scanDom");
+      const varEl = document.getElementById("scanVar");
+      const hint = document.getElementById("scanHint");
+
+      if (!scan) {
+        ecoEl.textContent = "--";
+        domEl.textContent = "--";
+        varEl.textContent = "--";
+        hint.textContent = "No saved scan found. Go Home → LISTEN (5s) → SAVE TO VAULT, then return here.";
+        return;
+      }
+
+      ecoEl.textContent = `${scan.ecoScore ?? 0} (${scan.label ?? "—"})`;
+      domEl.textContent = scan.dominance ?? "Noise";
+      varEl.textContent = `${Math.round((scan.varietyScore ?? 0) * 100)}%`;
+      hint.textContent = "Plan will adapt based on your scan metrics + the questions below.";
+    }
+
+    function buildChallenge(plan) {
+    
+      const goal = plan.nextGoal ?? 60;
+      const band = plan.noiseBand ?? "mid";
+      if (band === "high") {
+        return `Challenge: Find a quieter micro-zone nearby and re-scan. Aim for EcoScore ≥ ${goal}. If you improve by +10, you unlock progress toward your badge.`;
+      }
+      if (plan.dominance === "Nature") {
+        return `Challenge: Protect this soundscape. Re-scan at the same time tomorrow. Keep EcoScore ≥ ${goal} to maintain a streak.`;
+      }
+      return `Challenge: Do 2 improvements from the list, then re-scan in 24 hours. If EcoScore increases toward ${goal}, you level up.`;
+    }
+
+    async function postImprovePlan(scan, context) {
+      const res = await fetch(`${API_BASE}/improve_plan`, {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({ scan, context })
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return await res.json();
+    }
+
+    function renderPlan(plan) {
+      document.getElementById("planCard").style.display = "block";
+      document.getElementById("planHeadline").textContent = plan.headline || "Your Improvement Plan";
+      document.getElementById("planSummary").textContent = plan.summary || "";
+
+      const list = document.getElementById("planActions");
+      list.innerHTML = "";
+      (plan.suggestedActions || []).forEach(a => {
+        const li = document.createElement("li");
+        li.textContent = a;
+        list.appendChild(li);
+      });
+
+      document.getElementById("planGoal").textContent = plan.nextGoal ?? "--";
+      document.getElementById("planBadge").textContent = plan.recommendedBadge ?? "--";
+      document.getElementById("challengeText").textContent = buildChallenge(plan);
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      const scan = pickLatestScan();
+      fillScanSummary(scan);
+
+      const btn = document.getElementById("genPlanBtn");
+      const status = document.getElementById("planStatus");
+
+      btn.addEventListener("click", async () => {
+        if (!scan) {
+          alert("No saved scan found. Do a deep scan and save it first.");
+          return;
+        }
+
+        const context = {
+          locationType: document.getElementById("locationType").value,
+          nearRoad: document.getElementById("nearRoad").value === "yes",
+          spaceSize: document.getElementById("spaceSize").value
+        };
+
+        btn.disabled = true;
+        btn.textContent = "GENERATING...";
+        status.textContent = "Talking to EcoPulse backend…";
+
+        try {
+          const plan = await postImprovePlan(scan, context);
+          renderPlan(plan);
+          status.textContent = "Plan generated ✅ Scroll down to see it.";
+        } catch (e) {
+          console.log(e);
+          alert("Failed to generate plan. Is backend running on http://localhost:5000 ?");
+          status.textContent = "Failed to generate plan.";
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "GENERATE IMPROVEMENT PLAN";
+        }
+      });
+    });
+  </script>
+</body>
+</html>

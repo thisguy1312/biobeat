@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>BioBeat - Vault</title>
+   <link rel="stylesheet" href="style.css">
+   <link rel="icon" type="image/png" href="free-leaves-icon-1571-thumb.png">
+</head>
+<body>
+   <div class="phone-frame">
+       <div class="notch"></div>
+       <div class="app-container">
+           <header class="animate-slide-up">
+               <h1>Discovery Vault</h1>
+               <p class="tagline">Your Acoustic History</p>
+           </header>
+      
+           <div class="animate-slide-up" style="animation-delay: 0.1s; margin-top: 20px;">
+             <div class="action-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+               <a href="learn.html" style="text-decoration: none; color: inherit;">
+                   <div class="action-card glass-card">
+                       <strong>📘 Learn</strong>
+                       <p>Sound info</p>
+                   </div>
+               </a>
+              
+               <a href="improve.html" style="text-decoration: none; color: inherit;">
+                   <div class="action-card glass-card">
+                       <strong>🌱 Improve</strong>
+                       <p>Eco-tips</p>
+                   </div>
+               </a>
+           </div>
+
+
+            <h3 style="margin-top: 20px; font-size: 16px; opacity: 0.7;">Saved Scans</h3>
+            <div id="vaultList"></div>
+
+            <!-- Overlay for viewing a saved scan -->
+            <div id="vaultOverlay" style="display:none; position:absolute; inset:0; background:rgba(0,0,0,0.65); z-index:2000; padding:20px; box-sizing:border-box;">
+            <div class="glass-card" style="height: 88%; overflow:auto; margin-top: 60px;">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                <h3 id="vaultTitle" style="margin:0; color: var(--accent-green);">Saved Scan</h3>
+                <button id="closeVaultOverlay" style="background:transparent; border:none; color:white; font-size:22px; cursor:pointer;">✕</button>
+                </div>
+                <p id="vaultBody" style="opacity:0.85; line-height:1.6; margin-top:12px;"></p>
+
+                <button id="reScanBtn" class="listen-cta-btn" style="margin-top: 10px;">RE-SCAN (Go Home)</button>
+            </div>
+            </div>
+
+            <script src="vault.js"></script>
+
+           </div>
+
+
+           <nav class="bottom-nav">
+               <a href="index.html" class="nav-item"><span>🏠</span><p>Home</p></a>
+               <a href="map.html" class="nav-item"><span>📍</span><p>Map</p></a>
+               <a href="vault.html" class="nav-item active"><span>📚</span><p>Vault</p></a>
+               <a href="settings.html" class="nav-item"><span>⚙️</span><p>Settings</p></a>
+           </nav>
+       </div>
+   </div>
+</body>
+</html>

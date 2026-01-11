@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BioBeat - Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" type="image/png" href="free-leaves-icon-1571-thumb.png" />
+</head>
+
+<body>
+  <div class="phone-frame">
+    <div class="notch"></div>
+
+    <div class="app-container">
+      <main id="home-screen" class="animate-slide-up">
+        <header>
+          <h1>BioBeat</h1>
+          <p class="tagline">Biodiversity Monitor</p>
+        </header>
+
+        <!-- HERO CARD -->
+        <section class="score-section hero-card glass-card">
+          <div class="env-metrics">
+            <!-- Gauge -->
+            <div class="bio-gauge">
+              <svg width="160" height="160" viewBox="0 0 160 160">
+                <defs>
+                  <linearGradient id="gaugeGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#39FF14" />
+                    <stop offset="100%" stop-color="#ff9f43" />
+                  </linearGradient>
+                </defs>
+
+                <circle class="gauge-bg" cx="80" cy="80" r="70" />
+                <circle id="gaugeProgress" class="gauge-progress" cx="80" cy="80" r="70"
+                  stroke="url(#gaugeGradient)" />
+              </svg>
+
+              <div class="gauge-center">
+                <span id="gaugeValue" class="gauge-value">--</span>
+                <span class="gauge-label">Biodiversity</span>
+              </div>
+            </div>
+
+            <!-- Volume -->
+            <div class="volume-meter">
+              <p class="volume-label">🔊 Volume</p>
+              <div class="volume-bar">
+                <div id="volumeFill" class="volume-fill" style="width: 0%;"></div>
+              </div>
+              <p id="volumeDb" class="volume-db">-- dB</p>
+            </div>
+          </div>
+
+          <!-- mini metrics -->
+          <div class="mini-metrics"
+            style="margin-top: 15px; display: flex; justify-content: space-around; width: 100%;">
+            <div id="speciesMetric" class="metric">🐦 Variety: --%</div>
+            <div id="noiseMetric" class="metric">🔊 -- Dominant</div>
+          </div>
+
+          <p id="habitatStatus" class="habitat-status"
+            style="margin-top: 10px; font-size: 14px; color: var(--accent-green);">
+            --
+          </p>
+        </section>
+
+        <!-- VISUALIZER + LISTEN -->
+        <section class="visualizer-box">
+          <div class="visualizer-bars" id="bars">
+            <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+            <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+          </div>
+
+          <button id="listenBtn" class="listen-cta-btn">LISTEN (5s)</button>
+
+          <p class="sub-text" style="font-size: 11px; opacity: 0.5; margin-top: 10px; text-align: center;">
+            Hold phone still for best results
+          </p>
+        </section>
+      </main>
+
+      <!-- NAV -->
+      <nav class="bottom-nav">
+        <a href="index.html" class="nav-item active"><span>🏠</span><p>Home</p></a>
+        <a href="map.html" class="nav-item"><span>📍</span><p>Map</p></a>
+        <a href="vault.html" class="nav-item"><span>📚</span><p>Vault</p></a>
+        <a href="settings.html" class="nav-item"><span>⚙️</span><p>Settings</p></a>
+      </nav>
+    </div>
+      <div id="resultOverlay"
+    style="display:none; position:absolute; inset:0; background:rgba(0,0,0,0.65); z-index:2000; padding:20px; box-sizing:border-box;">
+    <div class="glass-card" style="height: 88%; overflow:auto; margin-top: 60px;">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h3 style="margin:0; color: var(--accent-green);">Deep Scan Result</h3>
+        <button id="closeOverlay"
+          style="background:transparent; border:none; color:white; font-size:22px; cursor:pointer;">✕</button>
+      </div>
+
+      <div style="margin-top:12px;">
+        <p id="deepSummary" style="opacity:0.85; line-height:1.5; margin-top:8px;"></p>
+
+        <div class="glass-card" style="margin-top:12px;">
+          <div style="display:flex; justify-content:space-between;">
+            <strong>EcoScore</strong><span id="deepScore">--</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; margin-top:6px;">
+            <strong>Dominance</strong><span id="deepDominance">--</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; margin-top:6px;">
+            <strong>Variety</strong><span id="deepVariety">--</span>
+          </div>
+        </div>
+
+        <div class="glass-card">
+          <h4 style="margin:0 0 10px 0;">🐦 Detected Species</h4>
+          <div id="speciesList" style="font-size:13px; opacity:0.9;"></div>
+        </div>
+
+        <div class="glass-card">
+          <h4 style="margin:0 0 10px 0;">🌱 Recommended Actions</h4>
+          <ul id="actionList" style="padding-left:18px; font-size:13px; opacity:0.85; line-height:1.8;"></ul>
+
+          <a id="improveLink" href="improve.html"
+            style="display:inline-block; margin-top:10px; color: var(--accent-green); text-decoration:none;">
+            Open Improve Plan →
+          </a>
+        </div>
+
+        <div class="glass-card">
+          <h4 style="margin:0 0 10px 0;">📚 Suggested Reads</h4>
+          <div id="articleList" style="display:flex; flex-direction:column; gap:10px;"></div>
+        </div>
+
+        <button id="saveScanBtn" class="listen-cta-btn" style="margin-top: 10px;">SAVE TO VAULT</button>
+      </div>
+    </div>
+  </div>
+  </div>
+
+  <!-- ✅ ONE OVERLAY ONLY (matches your app.js IDs) -->
+
+
+  <!-- ✅ script LAST so IDs exist before JS runs -->
+  <script src="app.js"></script>
+</body>
+</html>

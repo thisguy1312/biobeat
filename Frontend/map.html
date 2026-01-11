@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BioBeat - Map</title>
+
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" type="image/png" href="free-leaves-icon-1571-thumb.png" />
+
+  <!-- Leaflet CSS -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin=""
+  />
+</head>
+
+<body>
+  <div class="phone-frame">
+    <div class="notch"></div>
+
+    <div class="app-container">
+      <header class="animate-slide-up">
+        <h1>Acoustic Map</h1>
+        <p id="mapTagline" class="tagline">Loading hotspots…</p>
+      </header>
+
+      <div class="animate-slide-up" style="animation-delay: 0.1s; margin-top: 20px;">
+        <!-- MAP -->
+        <div class="glass-card" style="padding:0; overflow:hidden;">
+          <div id="map" class="real-map"></div>
+
+          <!-- Small overlay controls -->
+          <div class="map-controls">
+            <button id="btnLocate" class="map-btn">📍 Locate</button>
+            <button id="btnShowScans" class="map-btn">🗺️ Show scans</button>
+          </div>
+        </div>
+
+        <!-- Legend -->
+        <div class="legend glass-card" style="margin-top:12px;">
+          <p><span class="dot green"></span> High Biodiversity</p>
+          <p><span class="dot orange"></span> Stressed</p>
+          <p><span class="dot red"></span> Noise Dominant</p>
+        </div>
+
+        <!-- helper -->
+        <div class="glass-card" style="font-size:12px; opacity:0.75; line-height:1.5;">
+          Tip: Save a scan from Home → Deep Scan → SAVE TO VAULT.
+          Then come back here and press <strong>Show scans</strong>.
+        </div>
+      </div>
+    </div>
+
+    <nav class="bottom-nav">
+      <a href="index.html" class="nav-item"><span>🏠</span><p>Home</p></a>
+      <a href="map.html" class="nav-item active"><span>📍</span><p>Map</p></a>
+      <a href="vault.html" class="nav-item"><span>📚</span><p>Vault</p></a>
+      <a href="settings.html" class="nav-item"><span>⚙️</span><p>Settings</p></a>
+    </nav>
+  </div>
+
+  <!-- Leaflet JS -->
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin=""
+  ></script>
+
+  <!-- Your map logic -->
+  <script src="map.js"></script>
+</body>
+</html>

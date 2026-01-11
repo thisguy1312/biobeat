@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BioBeat - Settings</title>
+
+  <!-- Keep your global styles (phone frame + shared cards) -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- New page-specific styles -->
+  <link rel="stylesheet" href="settings.css" />
+
+  <link rel="icon" type="image/png" href="free-leaves-icon-1571-thumb.png">
+</head>
+
+<body>
+  <div class="phone-frame">
+    <div class="notch"></div>
+
+    <div class="app-container">
+      <header class="settings-header animate-slide-up">
+        <div>
+          <h1 style="margin:0;">Settings</h1>
+          <p class="tagline" style="margin:6px 0 0 0;">Preferences & insights</p>
+        </div>
+
+        <div class="profile-pill" title="Local profile">
+          <div class="avatar-mini">🌿</div>
+          <div class="profile-meta">
+            <div class="profile-name">Local User</div>
+            <div class="profile-sub">BioBeat Demo</div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Manage account -->
+      <section class="glass-card animate-slide-up" style="animation-delay:0.05s;">
+        <div class="row">
+          <div class="row-left">
+            <div class="row-icon">👤</div>
+            <div>
+              <div class="row-title">Manage account</div>
+              <div class="row-sub">Profile, data export, permissions</div>
+            </div>
+          </div>
+
+          <button id="manageAccountBtn" class="btn-ghost">Open</button>
+        </div>
+      </section>
+
+      <!-- Appearance -->
+      <section class="glass-card animate-slide-up" style="animation-delay:0.1s;">
+        <div class="section-title">Appearance</div>
+
+        <div class="row">
+          <div class="row-left">
+            <div class="row-icon">🌓</div>
+            <div>
+              <div class="row-title">Theme</div>
+              <div class="row-sub">Switch between Dark and Light mode</div>
+            </div>
+          </div>
+
+          <div class="segmented" role="group" aria-label="Theme">
+            <button id="themeDark" class="seg-btn" type="button">Dark</button>
+            <button id="themeLight" class="seg-btn" type="button">Light</button>
+          </div>
+        </div>
+
+        <div class="hint">
+          Tip: Theme is saved on this device.
+        </div>
+      </section>
+
+      <!-- Insights -->
+      <section class="glass-card animate-slide-up" style="animation-delay:0.15s;">
+        <div class="section-title">Insights</div>
+
+        <div class="stats-grid">
+          <div class="stat">
+            <div class="stat-label">Total scans</div>
+            <div id="statTotal" class="stat-value">--</div>
+            <div class="stat-sub">Saved in Vault</div>
+          </div>
+
+          <div class="stat">
+            <div class="stat-label">Scans (7 days)</div>
+            <div id="stat7d" class="stat-value">--</div>
+            <div class="stat-sub">Recent activity</div>
+          </div>
+
+          <div class="stat">
+            <div class="stat-label">Best EcoScore</div>
+            <div id="statBest" class="stat-value">--</div>
+            <div class="stat-sub">All-time</div>
+          </div>
+
+          <div class="stat">
+            <div class="stat-label">Latest EcoScore</div>
+            <div id="statLatest" class="stat-value">--</div>
+            <div class="stat-sub">Most recent</div>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="row">
+          <div class="row-left">
+            <div class="row-icon">📍</div>
+            <div>
+              <div class="row-title">Location</div>
+              <div class="row-sub">Used for labeling scans (optional)</div>
+            </div>
+          </div>
+          <button id="getLocationBtn" class="btn-primary">Use current</button>
+        </div>
+
+        <div class="location-card">
+          <div class="loc-line">
+            <span class="loc-label">Address</span>
+            <span id="locAddress" class="loc-value">Not set</span>
+          </div>
+          <div class="loc-line">
+            <span class="loc-label">Coordinates</span>
+            <span id="locCoords" class="loc-value">--</span>
+          </div>
+          <div class="loc-line">
+            <span class="loc-label">Last updated</span>
+            <span id="locUpdated" class="loc-value">--</span>
+          </div>
+        </div>
+
+        <div class="hint">
+          If you deny permission, BioBeat still works—location is optional.
+        </div>
+      </section>
+
+      <!-- Data -->
+      <section class="glass-card animate-slide-up" style="animation-delay:0.2s;">
+        <div class="section-title">Data</div>
+
+        <div class="row">
+          <div class="row-left">
+            <div class="row-icon">🧹</div>
+            <div>
+              <div class="row-title">Clear saved scans</div>
+              <div class="row-sub">Resets local Vault history on this device</div>
+            </div>
+          </div>
+          <button id="clearVaultBtn" class="btn-danger">Clear</button>
+        </div>
+
+        <div class="row" style="margin-top:10px;">
+          <div class="row-left">
+            <div class="row-icon">⬇️</div>
+            <div>
+              <div class="row-title">Export summary</div>
+              <div class="row-sub">Downloads a simple JSON summary</div>
+            </div>
+          </div>
+          <button id="exportBtn" class="btn-ghost">Export</button>
+        </div>
+      </section>
+
+      <div class="credits animate-slide-up" style="animation-delay:0.25s;">
+        BioBeat • Local demo settings
+      </div>
+    </div>
+
+    <!-- Bottom nav (same as your app) -->
+    <nav class="bottom-nav">
+      <a href="index.html" class="nav-item"><span>🏠</span><p>Home</p></a>
+      <a href="map.html" class="nav-item"><span>📍</span><p>Map</p></a>
+      <a href="vault.html" class="nav-item"><span>📚</span><p>Vault</p></a>
+      <a href="settings.html" class="nav-item active"><span>⚙️</span><p>Settings</p></a>
+    </nav>
+  </div>
+
+  <script src="settings.js"></script>
+</body>
+</html>

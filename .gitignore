@@ -1,0 +1,12 @@
+Backend/venv/
+.venv2/
+venv/
+__pycache__/
+*.pyc
+Backend/uploads/
+*.wav
+*.webm
+.env
+**/.env
+.vscode/
+.idea/
